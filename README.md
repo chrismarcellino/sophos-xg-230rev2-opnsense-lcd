@@ -12,16 +12,15 @@ Stop any manual lcdproc client first, then LCDd (Ctrl+C in each foreground sessi
 sh install.sh
 ```
 
-To fetch a fresh copy once the scripts are published, run these commands in a new empty directory on the appliance. For repeatable deployments, use the commit URL below.
+To fetch a fresh copy, run these commands in a new empty directory on the appliance. 
 
 ```sh
+mkdir lcd-install
+cd lcd-install
 curl -fL https://github.com/chrismarcellino/sophos-xg-230rev2-opnsense-lcd/archive/refs/heads/main.tar.gz -o lcd.tar.gz
 tar -xzf lcd.tar.gz --strip-components 1
-less install.sh start.sh stop.sh sophos-xg-230rev2.conf
 sh install.sh
 ```
-
-For a commit ID use https://github.com/chrismarcellino/sophos-xg-230rev2-opnsense-lcd/archive/COMMIT_ID.tar.gz instead.
 
 The installer installs lcdproc if needed, backs up a differing configuration beside the destination, installs the hooks and starts the display immediately. Reinstalling replaces these hooks. No reboot is required.
 
