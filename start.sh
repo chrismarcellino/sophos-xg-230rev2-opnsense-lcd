@@ -36,7 +36,7 @@ do
     sleep 1
 done
 if ! running lcdproc; then
-    daemon -f -p "$run/lcdproc.pid" /usr/local/bin/lcdproc -f -s 127.0.0.1 -p 13666 C P M D ||
+    daemon -f -p "$run/lcdproc.pid" /usr/local/bin/lcdproc -f -c "$conf" -s 127.0.0.1 -p 13666 ||
         fail "Could not launch lcdproc"
     sleep 1
 fi
