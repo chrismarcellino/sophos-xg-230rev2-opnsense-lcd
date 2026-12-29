@@ -15,11 +15,14 @@ sh install.sh
 To fetch a fresh copy, run these commands in a new empty directory on the appliance. 
 
 ```sh
-mkdir lcd-install
-cd lcd-install
 curl -fL https://github.com/chrismarcellino/sophos-xg-230rev2-opnsense-lcd/archive/refs/heads/main.tar.gz -o lcd.tar.gz
 tar -xzf lcd.tar.gz --strip-components 1
 sh install.sh
+```
+or instead, as a one shot installer that wraps the above into a temporary directory: 
+
+```sh
+/bin/sh -c 'script=$(curl -fsSL https://raw.githubusercontent.com/chrismarcellino/sophos-xg-230rev2-opnsense-lcd/main/bootstrap.sh) && /bin/sh -c "$script"'
 ```
 
 The installer installs lcdproc if needed, backs up a differing configuration beside the destination, installs the hooks and starts the display immediately. Reinstalling replaces these hooks. No reboot is required.
